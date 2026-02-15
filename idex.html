@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muhammad Irfan Kholid | Data Engineer Portfolio</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --primary-maroon: #800000;
+            --dark-maroon: #4a0000;
+            --bg-monochrome: #1a1a1a;
+            --bg-light: #f4f4f4;
+            --text-dark: #111827;
+            --border-dark: #111827;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* Flat Design Cards - Monokrom & Marun */
+        .flat-card {
+            background: white;
+            border: 2px solid var(--border-dark);
+            box-shadow: 4px 4px 0px var(--border-dark);
+            transition: all 0.2s ease;
+        }
+
+        .flat-card:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0px var(--primary-maroon);
+            border-color: var(--primary-maroon);
+        }
+
+        .flat-btn {
+            background: var(--primary-maroon);
+            color: white;
+            border: 2px solid var(--border-dark);
+            box-shadow: 3px 3px 0px var(--border-dark);
+            padding: 0.75rem 1.5rem;
+            font-weight: bold;
+            display: inline-block;
+            transition: all 0.1s ease;
+        }
+
+        .flat-btn:hover {
+            background: var(--dark-maroon);
+        }
+
+        .flat-btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: 0px 0px 0px var(--border-dark);
+        }
+
+        /* Canvas Parallax Styling */
+        #hero-canvas-container {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #ffffff;
+            overflow: hidden;
+        }
+
+        canvas {
+            max-width: 100vw;
+            max-height: 100vh;
+            object-fit: contain;
+            /* Filter grayscale dihapus untuk mengembalikan warna asli foto */
+        }
+
+        .hero-text {
+            position: absolute;
+            z-index: 10;
+            text-align: center;
+            pointer-events: none;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-light);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-maroon);
+            border: 2px solid var(--border-dark);
+        }
+
+        /* Highlight Color */
+        .maroon-accent {
+            color: var(--primary-maroon);
+        }
+        .bg-maroon-accent {
+            background-color: var(--primary-maroon);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navbar -->
+    <nav class="fixed top-0 w-full z-50 bg-white border-b-2 border-black px-6 py-4 flex justify-between items-center">
+        <div class="font-bold text-xl tracking-tighter uppercase">
+            <span class="text-black">IRFAN</span><span class="maroon-accent">.K</span>
+        </div>
+        <div class="hidden md:flex space-x-8 font-semibold text-sm uppercase">
+            <a href="#about" class="hover:text-red-800 transition-colors">Tentang</a>
+            <a href="#skills" class="hover:text-red-800 transition-colors">Skill</a>
+            <a href="#experience" class="hover:text-red-800 transition-colors">Pengalaman</a>
+            <a href="#education" class="hover:text-red-800 transition-colors">Pendidikan</a>
+        </div>
+        <a href="mailto:irfan@dummy.com" class="flat-btn text-xs uppercase">Hubungi Saya</a>
+    </nav>
+
+    <!-- Hero Section with Parallax -->
+    <section id="hero-canvas-container">
+        <div class="hero-text">
+            <h1 class="text-5xl md:text-7xl font-bold uppercase mb-4 opacity-0" id="hero-title">
+                Muhammad <span class="maroon-accent">Irfan</span> Kholid
+            </h1>
+            <p class="text-xl md:text-2xl font-medium bg-maroon-accent inline-block px-4 py-1 border-2 border-black opacity-0" id="hero-subtitle">
+                Senior Data Engineer
+            </p>
+        </div>
+        <canvas id="parallax-canvas"></canvas>
+    </section>
+
+    <!-- Brief Intro -->
+    <section id="about" class="py-24 px-6 max-w-5xl mx-auto">
+        <div class="flat-card p-8 md:p-12">
+            <h2 class="text-3xl font-bold mb-6 underline decoration-maroon-accent decoration-4">TENTANG SAYA</h2>
+            <p class="text-lg leading-relaxed text-gray-800">
+                Saya adalah seorang Data Engineer berpengalaman yang berfokus pada pembangunan infrastruktur data yang skalabel dan efisien. Dengan pendekatan <span class="font-bold text-maroon-accent">presisi</span>, saya membantu organisasi mengoptimalkan alur data mereka menjadi lebih stabil dan berdaya guna tinggi.
+            </p>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 bg-stone-100 border-y-2 border-black px-6">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl font-bold mb-12 text-center underline decoration-maroon-accent">TECHNICAL SKILLSET</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <!-- Skill Item -->
+                <div class="flat-card p-6 flex flex-col items-center text-center">
+                    <div class="w-12 h-12 bg-stone-800 text-white mb-4 flex items-center justify-center border-2 border-black">
+                        <span class="font-bold">Py</span>
+                    </div>
+                    <h3 class="font-bold">Python</h3>
+                    <p class="text-xs text-gray-500">Automation & ETL</p>
+                </div>
+                <div class="flat-card p-6 flex flex-col items-center text-center">
+                    <div class="w-12 h-12 bg-red-900 text-white mb-4 flex items-center justify-center border-2 border-black">
+                        <span class="font-bold">SQL</span>
+                    </div>
+                    <h3 class="font-bold">PostgreSQL</h3>
+                    <p class="text-xs text-gray-500">Database Design</p>
+                </div>
+                <div class="flat-card p-6 flex flex-col items-center text-center">
+                    <div class="w-12 h-12 bg-stone-200 mb-4 flex items-center justify-center border-2 border-black">
+                        <span class="font-bold">Af</span>
+                    </div>
+                    <h3 class="font-bold">Airflow</h3>
+                    <p class="text-xs text-gray-500">Orchestration</p>
+                </div>
+                <div class="flat-card p-6 flex flex-col items-center text-center">
+                    <div class="w-12 h-12 bg-red-700 text-white mb-4 flex items-center justify-center border-2 border-black">
+                        <span class="font-bold">Sp</span>
+                    </div>
+                    <h3 class="font-bold">Spark</h3>
+                    <p class="text-xs text-gray-500">Big Data Processing</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="py-24 px-6">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-3xl font-bold mb-12">PENGALAMAN KERJA</h2>
+            
+            <div class="space-y-12">
+                <!-- Job 1 -->
+                <div class="relative pl-8 border-l-4 border-maroon-accent">
+                    <div class="absolute w-6 h-6 bg-maroon-accent border-2 border-black -left-[15px] top-0"></div>
+                    <h3 class="text-xl font-bold uppercase">Senior Data Engineer</h3>
+                    <p class="font-semibold maroon-accent mb-2">Tech Solutions Corp | 2022 - Sekarang</p>
+                    <ul class="list-disc list-inside space-y-2 text-gray-700">
+                        <li>Merancang arsitektur ETL yang memproses 10TB data harian menggunakan Apache Spark.</li>
+                        <li>Mengelola infrastruktur data pada Cloud (GCP) dengan fokus efisiensi biaya.</li>
+                        <li>Lead tim teknis dalam implementasi data warehouse terpusat.</li>
+                    </ul>
+                </div>
+
+                <!-- Job 2 -->
+                <div class="relative pl-8 border-l-4 border-black">
+                    <div class="absolute w-6 h-6 bg-white border-2 border-black -left-[15px] top-0"></div>
+                    <h3 class="text-xl font-bold uppercase">Junior Data Engineer</h3>
+                    <p class="font-semibold maroon-accent mb-2">DataFlow Indonesia | 2020 - 2022</p>
+                    <ul class="list-disc list-inside space-y-2 text-gray-700">
+                        <li>Optimasi query SQL yang meningkatkan performa reporting sebesar 40%.</li>
+                        <li>Membangun pipeline data otomatis dengan Python dan Cron jobs.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="py-24 bg-zinc-900 text-white px-6 border-t-4 border-maroon-accent">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-3xl font-bold mb-8 uppercase tracking-widest">PENDIDIKAN</h2>
+            <div class="border-2 border-white p-8 flex flex-col md:flex-row justify-between items-center gap-6">
+                <div>
+                    <h3 class="text-2xl font-bold">Sarjana Ilmu Komputer</h3>
+                    <p class="maroon-accent font-semibold">Universitas Indonesia</p>
+                </div>
+                <div class="text-right">
+                    <p class="font-mono text-xl">GPA: 3.85 / 4.00</p>
+                    <p class="text-sm opacity-50 italic">Lulus Tahun 2020</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 border-t-2 border-black text-center bg-white">
+        <p class="font-bold uppercase tracking-widest text-xs">
+            © 2024 <span class="maroon-accent">Muhammad Irfan Kholid</span>. 
+            Design: Flat Aesthetic x Maroon.
+        </p>
+    </footer>
+
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        const canvas = document.getElementById("parallax-canvas");
+        const context = canvas.getContext("2d");
+        const frameCount = 143;
+        
+        const currentFrame = index => (
+            `https://vcmayfzeupfgbzbmatbk.supabase.co/storage/v1/object/public/tridi-bucket/frame_${(index + 1).toString().padStart(3, '0')}_delay-0.041s.webp`
+        );
+
+        const images = [];
+        const animationState = { frame: 0 };
+
+        // Preload
+        for (let i = 0; i < frameCount; i++) {
+            const img = new Image();
+            img.src = currentFrame(i);
+            images.push(img);
+        }
+
+        // Parallax Logic
+        gsap.to(animationState, {
+            frame: frameCount - 1,
+            snap: "frame",
+            ease: "none",
+            scrollTrigger: {
+                trigger: "#hero-canvas-container",
+                start: "top top",
+                end: "+=350%", 
+                scrub: 0.6,
+                pin: true
+            },
+            onUpdate: render 
+        });
+
+        images[0].onload = render;
+
+        function render() {
+            scaleCanvas();
+            context.clearRect(0, 0, canvas.width, canvas.height);
+            const img = images[animationState.frame];
+            if (!img) return;
+
+            const scale = Math.max(canvas.width / img.width, canvas.height / img.height);
+            const x = (canvas.width / 2) - (img.width / 2) * scale;
+            const y = (canvas.height / 2) - (img.height / 2) * scale;
+            
+            context.drawImage(img, x, y, img.width * scale, img.height * scale);
+        }
+
+        function scaleCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        window.addEventListener("resize", render);
+
+        // Entrance
+        window.onload = () => {
+            gsap.to("#hero-title", { opacity: 1, y: -20, duration: 1.2, delay: 0.3, ease: "power4.out" });
+            gsap.to("#hero-subtitle", { opacity: 1, y: -10, duration: 1, delay: 0.6, ease: "power4.out" });
+        };
+
+        // Scroll reveal cards
+        gsap.utils.toArray('.flat-card').forEach(card => {
+            gsap.from(card, {
+                scrollTrigger: {
+                    trigger: card,
+                    start: "top 95%",
+                },
+                opacity: 0,
+                x: -30,
+                duration: 0.8,
+                ease: "expo.out"
+            });
+        });
+    </script>
+</body>
+</html>
